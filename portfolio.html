@@ -1,0 +1,498 @@
+This is a professional, interactive, single-page HTML portfolio built from your provided text. It presents your experience, design approach, and projects in a clean, modern layout that is easy to navigate.
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timothy Adam Kibor · Learning Design Portfolio</title>
+  <!-- Google Font & Font Awesome for icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #f6f9fc;
+      font-family: 'Inter', sans-serif;
+      color: #1a2b3c;
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px -12px rgba(0,20,40,0.25);
+      overflow: hidden;
+      padding: 2.5rem 2rem;
+    }
+    @media (min-width: 768px) {
+      .container { padding: 3rem 3.5rem; }
+    }
+    /* header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #eef3f8;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .name-title h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b2a41;
+    }
+    .name-title .tagline {
+      font-weight: 400;
+      color: #2c5775;
+      margin-top: 0.3rem;
+      font-size: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 1rem;
+    }
+    .tagline span {
+      background: #e7edf4;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1f405a;
+    }
+    .contact-badge {
+      background: #eef3f8;
+      padding: 0.75rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem 1.5rem;
+    }
+    .contact-badge i {
+      color: #1f6f8b;
+      width: 1.4rem;
+    }
+    .contact-badge a {
+      color: #0b2a41;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .contact-badge a:hover {
+      color: #1f6f8b;
+    }
+    /* summary card */
+    .summary-card {
+      background: #f0f6fd;
+      border-radius: 1.5rem;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 3rem;
+      align-items: center;
+    }
+    .summary-card p {
+      font-size: 1.05rem;
+      max-width: 700px;
+      color: #1a3347;
+    }
+    .summary-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 2.2rem;
+      margin-left: auto;
+    }
+    .summary-grid .item {
+      font-size: 0.85rem;
+    }
+    .summary-grid .item strong {
+      display: block;
+      font-weight: 600;
+      color: #0b2a41;
+    }
+    /* section styling */
+    .section {
+      margin-bottom: 3rem;
+    }
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b2a41;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 2px solid #e2eaf2;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.8rem;
+    }
+    .section-title i {
+      color: #1f6f8b;
+      font-size: 1.6rem;
+    }
+    .design-cycle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.2rem;
+      background: white;
+      border-radius: 1.2rem;
+      padding: 1rem 1.5rem 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      border: 1px solid #e2eaf2;
+      margin-top: 0.5rem;
+    }
+    .cycle-step {
+      background: #eaf1f9;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1d405a;
+    }
+    .principle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+    .principle-item {
+      background: #fafcff;
+      border-radius: 1rem;
+      padding: 0.8rem 1rem;
+      border-left: 4px solid #1f6f8b;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+    }
+    .principle-item strong {
+      display: block;
+      font-weight: 600;
+      color: #0b2a41;
+    }
+    .principle-item span {
+      font-size: 0.9rem;
+      color: #2b4a62;
+    }
+    /* project card */
+    .project-card {
+      background: #fafdff;
+      border-radius: 1.5rem;
+      padding: 1.5rem 1.8rem;
+      margin-bottom: 1.8rem;
+      border: 1px solid #e2eaf2;
+      transition: 0.1s ease;
+    }
+    .project-card:hover {
+      border-color: #b6d0e3;
+      background: #f8fbfe;
+    }
+    .project-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.6rem;
+    }
+    .project-header h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #10344e;
+    }
+    .project-meta {
+      font-size: 0.8rem;
+      background: #e3edf6;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      color: #1f4a66;
+    }
+    .project-detail {
+      margin-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 2.5rem;
+    }
+    .project-detail .label {
+      font-weight: 600;
+      color: #1a4058;
+      min-width: 100px;
+    }
+    .project-detail .value {
+      color: #1d364b;
+    }
+    .activity-sample {
+      background: #f1f7fe;
+      padding: 0.8rem 1.2rem;
+      border-radius: 1rem;
+      margin: 0.8rem 0;
+      font-size: 0.95rem;
+      border-left: 3px solid #2e7a9e;
+    }
+    .rubric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem 1.5rem;
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+    }
+    .rubric-grid .criteria {
+      font-weight: 500;
+      color: #10344e;
+    }
+    .rubric-grid .dev, .comp {
+      padding-left: 0.3rem;
+    }
+    .rubric-grid .dev { color: #8f6b4b; }
+    .rubric-grid .comp { color: #1f6f4a; }
+    .task-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 1.2rem;
+      margin: 0.5rem 0 0.2rem;
+    }
+    .task-list .task {
+      background: #e7f0f8;
+      padding: 0.1rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1a4058;
+    }
+    .success-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+      margin-top: 0.3rem;
+    }
+    .success-list span {
+      background: #e3edf6;
+      padding: 0.1rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+    }
+    /* quality */
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+    .qa-item {
+      background: #f4f9ff;
+      padding: 0.5rem 1rem;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .qa-item i {
+      color: #1f6f8b;
+      width: 1.4rem;
+    }
+    .capabilities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.8rem;
+      margin-top: 0.2rem;
+    }
+    .capabilities span {
+      background: #e7eff7;
+      padding: 0.2rem 1.1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #10344e;
+    }
+    .footer-contact {
+      margin-top: 2.5rem;
+      padding-top: 1.8rem;
+      border-top: 2px solid #e2eaf2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-contact .direction {
+      font-weight: 500;
+      color: #1f4a66;
+    }
+    .footer-contact .contact-info i {
+      margin-right: 0.4rem;
+      color: #1f6f8b;
+    }
+    .badge-icon {
+      background: #dce8f2;
+      border-radius: 40px;
+      padding: 0.1rem 0.8rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #1a4058;
+    }
+    @media (max-width: 600px) {
+      .header { flex-direction: column; align-items: start; gap: 1rem; }
+      .contact-badge { width: 100%; justify-content: center; }
+      .summary-card { flex-direction: column; align-items: start; }
+      .rubric-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header -->
+  <div class="header">
+    <div class="name-title">
+      <h1>TIMOTHY ADAM KIBOR</h1>
+      <div class="tagline">
+        <span><i class="fas fa-graduation-cap" style="margin-right:6px;"></i>Technical Education</span>
+        <span><i class="fas fa-pencil-ruler"></i> Curriculum Design</span>
+        <span><i class="fas fa-laptop"></i> Digital Learning</span>
+        <span><i class="fas fa-project-diagram"></i> Project-Based Learning</span>
+      </div>
+    </div>
+    <div class="contact-badge">
+      <span><i class="fas fa-phone-alt"></i> +254797870520</span>
+      <span><i class="fas fa-envelope"></i> <a href="mailto:k1b0rt1m0th1@gmail.com">k1b0rt1m0th1@gmail.com</a></span>
+    </div>
+  </div>
+
+  <!-- intro summary -->
+  <div class="summary-card">
+    <p><i class="fas fa-quote-left" style="color:#1f6f8b; opacity:0.6; margin-right:8px;"></i>I design practical, competency-based learning experiences that connect technical knowledge with real-world application. My background in Building & Civil Engineering and Technical Education allows me to combine subject-matter knowledge, pedagogy and project-based approaches to create engaging learning experiences.</p>
+    <div class="summary-grid">
+      <div class="item"><strong>Professional Focus</strong> Learning & instructional design, CBET, digital</div>
+      <div class="item"><strong>Technical Domain</strong> Building & Civil Engineering</div>
+      <div class="item"><strong>Design Interests</strong> Adult learning, PBL, CBET, digital course dev</div>
+      <div class="item"><strong>Core Tools</strong> Word, Excel, PowerPoint; developing ID skills</div>
+      <div class="item"><strong>Education</strong> B.Tech Education (Building & Civil Eng.) Second Class Honours (Upper)</div>
+    </div>
+  </div>
+
+  <!-- 01 design approach -->
+  <div class="section">
+    <div class="section-title"><i class="fas fa-vector-square"></i> 01 DESIGN APPROACH</div>
+    <p style="margin-bottom:0.8rem;">My approach starts with the learner and the performance they need to achieve. I work from needs and context to clear outcomes, purposeful activities, assessment and iteration.</p>
+    <div style="font-weight:600; margin: 0.2rem 0 0.4rem;">Learning design cycle</div>
+    <div class="design-cycle">
+      <span class="cycle-step"><i class="far fa-lightbulb"></i> Understand</span>
+      <span class="cycle-step"><i class="far fa-check-circle"></i> Define</span>
+      <span class="cycle-step"><i class="fas fa-layer-group"></i> Design</span>
+      <span class="cycle-step"><i class="fas fa-code"></i> Develop</span>
+      <span class="cycle-step"><i class="fas fa-flask"></i> Test</span>
+      <span class="cycle-step"><i class="fas fa-redo-alt"></i> Improve</span>
+    </div>
+    <div style="font-weight:600; margin: 1rem 0 0.2rem;">Design principles</div>
+    <div class="principle-grid">
+      <div class="principle-item"><strong>Learner-centred</strong><span>Start with audience, context and real-world performance.</span></div>
+      <div class="principle-item"><strong>Practical</strong><span>Move from concepts to authentic tasks, projects and application.</span></div>
+      <div class="principle-item"><strong>Inclusive</strong><span>Consider access, device constraints and different learner needs.</span></div>
+      <div class="principle-item"><strong>Evidence-informed</strong><span>Use assessment and learner data to identify improvements.</span></div>
+      <div class="principle-item"><strong>Iterative</strong><span>Seek feedback early and refine materials before and during implementation.</span></div>
+    </div>
+  </div>
+
+  <!-- 02 project 1 -->
+  <div class="section">
+    <div class="section-title"><i class="fas fa-book-open"></i> 02 PROJECT 1 — DIGITAL LEARNING MODULE</div>
+    <div class="project-card">
+      <div class="project-header">
+        <h3>Introduction to Structural Analysis</h3>
+        <span class="project-meta"><i class="far fa-clock"></i> 45–60 min · self-directed</span>
+      </div>
+      <div><span class="badge-icon">Diploma · Building/Civil Engineering</span></div>
+      <p style="margin: 0.6rem 0;"><strong>Design challenge:</strong> Structural analysis concepts can become abstract when learners encounter them only through equations and static diagrams. The module uses visual explanations, prediction, guided practice and scenario-based assessment.</p>
+      <div><strong>Learning objectives:</strong> explain the purpose of structural analysis; identify common structural loads; distinguish dead, live and imposed loads; explain how loads travel through a simple structural system; apply basic load concepts to a simply supported beam.</div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.2rem 1rem; margin:0.5rem 0;"><span class="badge-icon">Engage</span><span class="badge-icon">Explore</span><span class="badge-icon">Explain</span><span class="badge-icon">Apply</span><span class="badge-icon">Assess</span><span class="badge-icon">Reflect</span></div>
+      <div class="activity-sample"><i class="fas fa-comment-dots" style="margin-right:8px; color:#1f6f8b;"></i> <strong>Sample interactive activity:</strong> “What happens to the load from the roof after it reaches the beam?” The learner makes a prediction, then reveals a visual explanation of the load path and completes a short follow-up identifying the next load-transfer element.</div>
+      <div class="activity-sample"><i class="fas fa-clipboard-list" style="margin-right:8px; color:#1f6f8b;"></i> <strong>Sample assessment:</strong> Scenario: A simply supported beam carries a uniformly distributed load. Identify the loads acting on the beam and explain how the support reactions develop. Learners receive immediate feedback explaining the correct reasoning.</div>
+    </div>
+  </div>
+
+  <!-- 03 project 2 -->
+  <div class="section">
+    <div class="section-title"><i class="fas fa-users-cog"></i> 03 PROJECT 2 — CBET PROJECT-BASED LEARNING</div>
+    <div class="project-card">
+      <div class="project-header">
+        <h3>Structural Load Investigation Project</h3>
+        <span class="project-meta"><i class="fas fa-bullseye"></i> Competency: Analyse & communicate structural loading</span>
+      </div>
+      <p><strong>Authentic project brief:</strong> Learners work in small teams as junior construction technicians. They investigate a simple structural element in a residential building, identify the loads acting on it, trace the load path and present their findings to a technical audience.</p>
+      <div><strong>Project tasks</strong></div>
+      <div class="task-list">
+        <span class="task">1. Select and document a simple structural element (beam/slab)</span>
+        <span class="task">2. Identify and classify the loads</span>
+        <span class="task">3. Trace and explain the load path</span>
+        <span class="task">4. Produce a labelled technical diagram/model</span>
+        <span class="task">5. Present findings and respond to questions</span>
+      </div>
+      <div style="margin-top:0.8rem;"><strong>Assessment rubric</strong></div>
+      <div class="rubric-grid">
+        <div><span class="criteria">Problem identification</span> <span class="dev">Developing:</span> unclear <span class="comp">Competent:</span> clearly identifies</div>
+        <div><span class="criteria">Load analysis</span> <span class="dev">Misses key loads</span> <span class="comp">Accurate classification</span></div>
+        <div><span class="criteria">Load path</span> <span class="dev">Incomplete</span> <span class="comp">Clearly explains transfer</span></div>
+        <div><span class="criteria">Technical output</span> <span class="dev">Major omissions</span> <span class="comp">Clear, correctly labelled</span></div>
+        <div><span class="criteria">Communication/teamwork</span> <span class="dev">Limited contribution</span> <span class="comp">Clear & collaborative</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 project 3 -->
+  <div class="section">
+    <div class="section-title"><i class="fas fa-drafting-compass"></i> 04 PROJECT 3 — PROJECT-BASED DIGITAL LEARNING</div>
+    <div class="project-card">
+      <div class="project-header">
+        <h3>Design and Build a Load-Path Demonstrator</h3>
+        <span class="project-meta">TVET · Blended / project-based</span>
+      </div>
+      <p><strong>Problem:</strong> Learners can struggle to connect structural theory, diagrams and real construction behaviour. A project-based approach allows them to investigate a real problem, build or model a solution, test it and explain what they learned.</p>
+      <div><strong>Proposed project:</strong> Teams design and construct a simple beam-and-support demonstrator using accessible materials. Apply selected loads, observe the response, document findings and compare with theoretical expectations.</div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.2rem 0.8rem; margin:0.6rem 0;"><span class="badge-icon">Identify</span><span class="badge-icon">Research</span><span class="badge-icon">Plan</span><span class="badge-icon">Design</span><span class="badge-icon">Build</span><span class="badge-icon">Test</span><span class="badge-icon">Analyse</span><span class="badge-icon">Present</span><span class="badge-icon">Reflect</span></div>
+      <div><strong>Learning outcomes:</strong> apply structural concepts to a practical problem, collaborate, document evidence, interpret observations, communicate findings and reflect on how theory informs practice.</div>
+      <div style="margin:0.4rem 0;"><span class="badge-icon"><i class="fas fa-wifi"></i> Low-data consideration</span> lightweight PDFs/printed guides, offline documentation, upload when connectivity available.</div>
+      <div><strong>Success measures:</strong> project completion, competency achievement, quality of outputs, assessment performance, teamwork, learner reflection. Use common errors and feedback to improve future briefs.</div>
+    </div>
+  </div>
+
+  <!-- 05 quality -->
+  <div class="section">
+    <div class="section-title"><i class="fas fa-sync-alt"></i> 05 QUALITY & CONTINUOUS IMPROVEMENT</div>
+    <p>I view learning design as an iterative process. A learning product is not finished when the content is written; it improves when evidence shows that learners can achieve the intended outcomes.</p>
+    <div class="qa-grid">
+      <div class="qa-item"><i class="fas fa-user-graduate"></i> Needs analysis · learner profile, context, gap</div>
+      <div class="qa-item"><i class="fas fa-tasks"></i> Design review · objectives aligned to activities</div>
+      <div class="qa-item"><i class="fas fa-check-double"></i> Content QA · accuracy, clarity, consistency</div>
+      <div class="qa-item"><i class="fas fa-rocket"></i> Pilot/test · observe learner experience</div>
+      <div class="qa-item"><i class="fas fa-chart-line"></i> Data review · completion, performance, feedback</div>
+      <div class="qa-item"><i class="fas fa-edit"></i> Iteration · prioritise revisions, document changes</div>
+    </div>
+  </div>
+
+  <!-- capabilities & career -->
+  <div class="section" style="margin-bottom:1.5rem;">
+    <div class="section-title"><i class="fas fa-cogs"></i> SELECTED CAPABILITIES</div>
+    <div class="capabilities">
+      <span>Curriculum development</span><span>CBET</span><span>Learning objectives</span><span>Project-based learning</span><span>Learning activities</span><span>Assessment design</span><span>Technical content development</span><span>Digital learning</span><span>Learner-centred design</span><span>Quality assurance</span><span>Research</span><span>Collaboration</span><span>Microsoft Office</span>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div class="footer-contact">
+    <div class="direction"><i class="fas fa-arrow-right" style="color:#1f6f8b;"></i> Career direction: developing as a professional learning designer with a focus on practical, technology-enhanced AR/VR project-based learning for technical, vocational and adult learners.</div>
+    <div class="contact-info">
+      <i class="fas fa-phone-alt"></i> +254797870520 &nbsp;&nbsp; <i class="fas fa-envelope"></i> k1b0rt1m0th1@gmail.com
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
+```
